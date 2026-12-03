@@ -59,26 +59,45 @@ document.querySelectorAll('.qualifier-option').forEach((button) => {
   });
 });
 
+const INQUIRY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxkJulZpSSapTyQFynE-itFE7PIsXCAmwngstxQM0YQ-_CGvtZ2qrkgFba_tMoFZpC15g/exec';
+
 const form = document.querySelector('#inquiry-form');
 if (form) {
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const data = new FormData(form);
-    const subject = encodeURIComponent(`Confidential briefing request — ${data.get('interest') || 'advisory'}`);
-    const body = encodeURIComponent([
-      `Name: ${data.get('name')}`,
-      `Email: ${data.get('email')}`,
-      `Company: ${data.get('company') || 'Not provided'}`,
-      `Location: ${data.get('location') || 'Not provided'}`,
-      `Interest: ${data.get('interest')}`,
-      '',
-      'Context:',
-      data.get('message')
-    ].join('\n'));
-    track('inquiry_submitted', { interest: data.get('interest') });
+    const payload = {
+      name: String(data.get('name') || '').trim(),
+      email: String(data.get('email') || '').trim(),
+      company: String(data.get('company') || '').trim(),
+      location: String(data.get('location') || '').trim(),
+      interest: String(data.get('interest') || '').trim(),
+      message: String(data.get('message') || '').trim(),
+      gotcha: String(data.get('gotcha') || '').trim()
+    };
+    track('inquiry_submitted', { interest: payload.interest });
     const note = document.querySelector('#form-note');
-    if (note) note.textContent = 'Your email client is opening with the briefing details ready to send.';
-    window.location.href = `mailto:hello@yurizanoni.com?subject=${subject}&body=${body}`;
+    const button = form.querySelector('[type="submit"]');
+    if (note) note.textContent = 'Sending…';
+    if (button) button.disabled = true;
+    try {
+      const res = await fetch(INQUIRY_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const result = await res.json().catch(() => null);
+      if (result && result.ok) {
+        form.reset();
+        if (note) note.textContent = 'Thank you. I have the briefing and will come back with a useful next step.';
+      } else if (note) {
+        note.textContent = 'Something went wrong and the briefing was not sent. Please try again.';
+      }
+    } catch (err) {
+      if (note) note.textContent = 'Something went wrong and the briefing was not sent. Please try again.';
+    } finally {
+      if (button) button.disabled = false;
+    }
   });
 }
 
