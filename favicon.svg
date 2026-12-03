@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="YZ">
-  <rect width="64" height="64" rx="12" fill="#0b0c0e"/>
-  <text x="32" y="42" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="26" fill="#c9a227">YZ</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="#0b1620"/><path d="M17 20h30v6H35v20h-6V26H17z" fill="#f5f1e9"/><path d="M23 46l12-26h7L30 46z" fill="#ef735d"/></svg>

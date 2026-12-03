@@ -1,11 +1,22 @@
 # yurizanoni.com
 
-Yuri Zanoni · Asia & International Business. Static site served by GitHub Pages (CNAME yurizanoni.com).
+Yuri Zanoni. Static site served by GitHub Pages from the repository root. Custom domain: `yurizanoni.com` (`CNAME`).
 
-- `index.html`: single page, a web version of the International Business one-pager.
-- `site.js`: language switch EN / PT-BR / 中文 (Traditional). Link a language with `#en`, `#pt`, `#zh`.
-- `styles.css`: International Business palette only: cream #F4ECE1, ink #141A26, scarlet #A3161D.
-- `fonts.css`: self-hosted subsets of TeX Gyre Pagella and Inter. `fonts-zh.css`: Noto Serif/Sans CJK TC subsets, loaded only for 中文.
-- Seal: official `YZ-International-Business-scarlet_seal_transparent.png` from the YZ Brand Kit, embedded in `index.html`.
+Pages:
 
-Follows YZ Brand Guide v1.0. No external requests.
+- `/` home
+- `/about/`
+- `/services/`
+- `/china-desk/`
+- `/insights/`
+- `/shop/`
+- `/contact/`
+
+Shared files: `styles.css`, `script.js`, `favicon.svg`, `og.png`, `sitemap.xml`, `robots.txt`, `.nojekyll`, and `__manus/pwa/manifest.webmanifest`.
+
+Still in the repository from the previous site:
+
+- `c/index.html` — sourcing campaign short link
+- `services/market-validation-sprint/`
+- `pt/` and `zh/` — earlier language pages. They still load `/styles.css`, which is now this site's stylesheet, so they no longer use their original layout.
+- `fonts.css` and `fonts-zh.css` — font files those older pages request
