@@ -1,0 +1,48 @@
+:root{--ink:#14211f;--muted:#51605d;--bg:#ffffff;--alt:#f3f6f5;--brand:#0f5c4d;--brand-d:#0a4237;--line:#dbe3e1;--accent:#c8892b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+a{color:var(--brand)}
+.top{position:sticky;top:0;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);z-index:10}
+.bar{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:800;letter-spacing:.08em;text-decoration:none;color:var(--brand);font-size:1.15rem}
+.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:8px}
+.btn:hover{background:var(--brand-d)}
+.btn-small{padding:8px 16px;font-size:.95rem}
+.btn-light{background:#fff;color:var(--brand-d)}
+.btn-light:hover{background:#e8f0ee}
+.hero{padding:48px 0 44px}
+.eyebrow{color:var(--accent);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px}
+h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.15;margin:0 0 16px;max-width:20ch}
+.lead{font-size:1.15rem;color:var(--muted);max-width:56ch}
+.note{color:var(--muted);font-size:.95rem}
+section{padding:44px 0}
+section.alt{background:var(--alt)}
+h2{font-size:1.6rem;margin:0 0 14px}
+h2 .sub{font-size:.9rem;font-weight:600;color:var(--muted);margin-left:6px}
+h3{margin:0 0 6px;font-size:1.15rem}
+p{margin:0 0 14px;max-width:70ch}
+.cards{display:grid;gap:16px;grid-template-columns:1fr;margin-top:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+.alt .card{background:#fff}
+.card.feature{border:2px solid var(--brand)}
+.price{font-size:1.6rem;font-weight:800;color:var(--brand-d);margin:0 0 10px}
+.price span{font-size:.9rem;font-weight:600;color:var(--muted)}
+.price.small{font-size:1.05rem}
+.tag{color:var(--accent);font-weight:700;margin:0 0 8px}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:4px 0}
+.cta{background:var(--brand);color:#fff;text-align:center}
+.cta p{margin-left:auto;margin-right:auto}
+.cta .btn{font-size:1.05rem}
+footer{padding:28px 0;color:var(--muted);font-size:.95rem;border-top:1px solid var(--line)}
+footer p{margin:0 0 6px}
+.small{font-size:.85rem}
+@media(min-width:720px){
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .cards.four{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:80px 0 64px}
+  section{padding:60px 0}
+}
+@media(min-width:1000px){.cards.four{grid-template-columns:repeat(4,1fr)}}
